@@ -33,8 +33,8 @@ export default function Pricing() {
           <span className="kicker">Pricing</span>
           <h1>Start free. Scale when you&apos;re ready.</h1>
           <p>
-            The open-source edition has every feature available today. Cloud and Enterprise add hosted operations, AI
-            and governance as they launch.
+            The open-source edition has every feature available today. Cloud and Enterprise add hosted operations and
+            governance as they launch.
           </p>
         </div>
       </section>
@@ -75,8 +75,7 @@ export default function Pricing() {
             ))}
           </div>
           <p className="muted small" style={{ textAlign: "center", marginTop: 24 }}>
-            Cloud and Enterprise are on the <Link href="/roadmap/">roadmap</Link>. Features and plan contents may
-            change before launch.
+            Cloud and Enterprise are planned. Features and plan contents may change before launch.
           </p>
         </div>
       </section>

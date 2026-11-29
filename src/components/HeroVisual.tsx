@@ -1,6 +1,6 @@
 /**
  * Animated node diagram: kernel hooks stream events up through eBPF maps into the
- * KernelEye DaemonSet, which fans out to routing, scaling and federation.
+ * KernelEye DaemonSet, which fans out to routing, scaling and coordination.
  * All colours come from CSS theme tokens (see .hv-* in globals.css).
  */
 export function HeroVisual() {
@@ -18,7 +18,7 @@ export function HeroVisual() {
   const outputs = [
     { y: 112, label: "Route", tone: "a" },
     { y: 172, label: "Scale", tone: "b" },
-    { y: 232, label: "Federate", tone: "c" },
+    { y: 232, label: "Coordinate", tone: "c" },
   ];
   const up = hooks.map((h) => `M${h.x + 40} 318 L${h.x + 40} 262 L${h.x + 40} 206`);
 

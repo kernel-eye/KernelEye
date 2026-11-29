@@ -21,25 +21,25 @@ const capabilities: { icon: IconName; title: string; body: string; status: Avail
   {
     icon: "audit",
     title: "Audit log",
-    body: "A tamper-evident record of every redirect, scale event and AI suggestion, including who approved it and why.",
+    body: "A tamper-evident record of every redirect, scale event and plugin action, including who approved it and why.",
     status: "planned",
   },
   {
     icon: "globe",
     title: "Multi-cluster console",
-    body: "One console for every cluster and region, built on KernelEye's node-to-node federation.",
+    body: "One console for every cluster and region, built on KernelEye's multi-node coordination.",
     status: "planned",
   },
   {
     icon: "lock",
     title: "Air-gapped & on-prem",
-    body: "Offline installation bundles and self-hosted AI models for environments without internet access.",
+    body: "Offline installation bundles for environments without internet access.",
     status: "planned",
   },
   {
-    icon: "wand",
-    title: "AI autopilot with guardrails",
-    body: "Let KernelEye apply its own suggestions within limits you set, with approval workflows and dry runs.",
+    icon: "shield",
+    title: "Automation guardrails",
+    body: "Approval workflows, dry runs and limits you set for automated routing and scaling actions.",
     status: "planned",
   },
   {
@@ -83,15 +83,15 @@ const steps = [
 const faq = [
   {
     q: "Is the Enterprise edition available today?",
-    a: "Not yet. Enterprise capabilities are on the roadmap. Teams that get in touch now can join the design-partner programme and help shape them.",
+    a: "Not yet. Enterprise capabilities are planned. Teams that get in touch now can join the design-partner programme and help shape them.",
   },
   {
     q: "Can we run KernelEye with no internet access?",
-    a: "The Community agent already runs fully inside your cluster. Enterprise will add offline install bundles and self-hosted AI models for air-gapped sites.",
+    a: "The Community agent already runs fully inside your cluster. Enterprise will add offline install bundles for air-gapped sites.",
   },
   {
     q: "What does the agent need on our nodes?",
-    a: "Linux 5.8 or later with BTF, and a privileged DaemonSet in its own namespace. The deploy guide lists the exact capabilities and mounts.",
+    a: "Linux 5.8 or later with BTF, and a privileged DaemonSet in its own namespace. The installation guide lists every requirement.",
   },
   {
     q: "Do you support managed Kubernetes?",
@@ -127,8 +127,7 @@ export default function Enterprise() {
             <span className="kicker">Capabilities</span>
             <h2>Built for governance at scale</h2>
             <p className="section-lead">
-              Planned capabilities, prioritised with our design partners. See the <Link href="/roadmap/">roadmap</Link>{" "}
-              for progress.
+              Planned capabilities, prioritised with our design partners.
             </p>
           </div>
           <div className="grid-3">
@@ -202,7 +201,7 @@ export default function Enterprise() {
           <div className="cta">
             <div>
               <h2>Become a design partner.</h2>
-              <p>Help shape SSO, audit and AI autopilot, and get early access while it is built.</p>
+              <p>Help shape SSO, audit and automation guardrails, and get early access while they are built.</p>
             </div>
             <div className="cta-actions">
               <a href={contactLink("Enterprise design partner")} className="btn btn-primary" target="_blank" rel="noreferrer">

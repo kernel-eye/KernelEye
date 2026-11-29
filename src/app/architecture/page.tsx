@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CodeBlock } from "@/components/CodeBlock";
 import { Icon, type IconName } from "@/components/Icon";
 import { repoFile } from "@/lib/site";
 import highLevel from "@/assets/high-level-architecture.png";
@@ -36,8 +35,8 @@ const principles: { icon: IconName; title: string; body: string }[] = [
   },
   {
     icon: "plug",
-    title: "Pluggable SPI",
-    body: "Collectors, policies and integrations implement one common interface and are discovered through a registry.",
+    title: "Unified SPI",
+    body: "Collectors, policies and integrations are plugins that implement one bidirectional interface. Add them without changing the core.",
   },
   {
     icon: "shield",
@@ -52,14 +51,6 @@ const hooks = [
   { group: "Maps", items: ["ring buffer", "hash", "array"], used: "Kernel → user-space events, and user-space → kernel actions" },
 ];
 
-const flow = `┌──────────────┐   ringbuf    ┌──────────────────┐   REST / WS   ┌──────────────┐
-│ eBPF program │ ───────────► │  Go daemon       │ ────────────► │  Console     │
-│ (kernel)     │   hash maps  │  · K8s enrich    │   Prometheus  │  Routing     │
-│ kprobe/tp    │              │  · aggregate     │               │  Scaling     │
-└──────────────┘              │  · SPI plugins   │ ◄──── P2P ──► │  Federation  │
-        ▲                     └──────────────────┘   other nodes └──────────────┘
-        │         eBPF map writes (DNAT, actions)          │
-        └──────────────────────────────────────────────────┘`;
 
 export default function Architecture() {
   return (
@@ -103,7 +94,7 @@ export default function Architecture() {
             <span className="kicker">System view</span>
             <h2>High-level architecture</h2>
             <p className="section-lead">
-              The management console, adaptive routing, adaptive scheduling and multi-cluster coordination all sit on
+              The management console, multi-node coordination, scaling and scheduling, and adaptive routing all sit on
               a sidecar-less base feature provider and integrate through the Unified SPI.
             </p>
           </div>
@@ -147,11 +138,11 @@ export default function Architecture() {
             <span className="kicker">Data path</span>
             <h2>From kernel to console</h2>
             <p className="section-lead">
-              Events flow up through maps. Decisions flow back down as map writes.
+              Kernel events flow up to the KernelEye agent, which tags them with node, pod and container. Decisions
+              flow back down into the kernel.
             </p>
           </div>
-          <CodeBlock title="data-flow.txt" lang="text" code={flow} />
-          <div className="grid-3" style={{ marginTop: 32 }}>
+          <div className="grid-3">
             {hooks.map((h) => (
               <div key={h.group} className="compare-col">
                 <h3>{h.group}</h3>

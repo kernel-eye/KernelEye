@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CodeBlock } from "@/components/CodeBlock";
 import { Icon } from "@/components/Icon";
 import { features, getFeature } from "@/lib/features";
 import { repoFile } from "@/lib/site";
@@ -43,7 +42,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           <p>{f.intro}</p>
           <div className="hero-ctas" style={{ marginTop: 28 }}>
             <Link href="/get-started/" className="btn btn-primary">
-              Deploy it <Icon name="arrow" size={18} />
+              Install it <Icon name="arrow" size={18} />
             </Link>
             {f.docs[0] && (
               <a href={repoFile(f.docs[0].path)} className="btn btn-ghost" target="_blank" rel="noreferrer">
@@ -71,8 +70,41 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="section section-soft">
-        <div className="container split" style={{ alignItems: "start" }}>
+      {f.parts && (
+        <section className="section section-soft">
+          <div className="container">
+            <div className="section-head">
+              <span className="kicker">In detail</span>
+              <h2>What each part does, and how to use it</h2>
+            </div>
+            <div className="parts">
+              {f.parts.map((part) => (
+                <div key={part.title} className="card part-card">
+                  <div className="usecase-head">
+                    <span className="card-icon" style={{ margin: 0 }}>
+                      <Icon name={part.icon} />
+                    </span>
+                    <h3 style={{ margin: 0 }}>{part.title}</h3>
+                  </div>
+                  <h4 className="part-label">What it does</h4>
+                  <p>{part.what}</p>
+                  <h4 className="part-label">How to use it</h4>
+                  <ol className="steps">
+                    {part.how.map((s) => (
+                      <li key={s}>
+                        <p style={{ margin: 0, color: "var(--text)" }}>{s}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={`section${f.parts ? "" : " section-soft"}`}>
+        <div className="container grid-2" style={{ alignItems: "start", gap: 48 }}>
           <div>
             <span className="kicker">How it works</span>
             <h2>Under the hood</h2>
@@ -84,35 +116,10 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               ))}
             </ol>
           </div>
-          <CodeBlock title={f.code.title} lang={f.code.lang} code={f.code.body} />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container grid-2" style={{ alignItems: "start", gap: 48 }}>
-          <div>
-            <span className="kicker">API</span>
-            <h2 style={{ fontSize: "1.8rem" }}>Endpoints</h2>
-            <table className="endpoints">
-              <tbody>
-                {f.endpoints.map((e) => (
-                  <tr key={e.method + e.path}>
-                    <td style={{ width: 70 }}>
-                      <span className={`method ${e.method}`}>{e.method}</span>
-                    </td>
-                    <td>
-                      <div className="path">{e.path}</div>
-                      <div className="muted small">{e.note}</div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
           <div>
             <span className="kicker">Documentation</span>
-            <h2 style={{ fontSize: "1.8rem" }}>Go deeper</h2>
-            <div style={{ display: "grid", gap: 12 }}>
+            <h2>Go deeper</h2>
+            <div style={{ display: "grid", gap: 12, marginTop: 28 }}>
               {f.docs.map((d) => (
                 <a key={d.path} href={repoFile(d.path)} className="doc-link" target="_blank" rel="noreferrer">
                   <span className="card-icon">
@@ -120,7 +127,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                   </span>
                   <span>
                     <strong>{d.label}</strong>
-                    <small>{d.path}</small>
+                    <small>Guide on GitHub</small>
                   </span>
                 </a>
               ))}

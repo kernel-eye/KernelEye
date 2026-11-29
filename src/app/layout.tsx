@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: ["eBPF", "Kubernetes", "sidecar-less", "service mesh", "observability", "autoscaling", "telemetry"],
+  keywords: ["eBPF", "Kubernetes", "sidecar-less", "service mesh", "metrics", "autoscaling", "telemetry"],
   openGraph: {
     title: `${site.name}: see your cluster from the kernel up`,
     description: site.description,

@@ -24,7 +24,7 @@ const groups: { title: string; icon: IconName; docs: { label: string; path: stri
     docs: [
       { label: "Architecture", path: "docs/ARCHITECTURE.md", note: "System design and data flow" },
       { label: "Codebase guide", path: "docs/CODEBASE_GUIDE.md", note: "Where everything lives" },
-      { label: "Component 1 analysis", path: "docs/COMPONENT_1_ANALYSIS.md", note: "The eBPF daemon layer in depth" },
+      { label: "eBPF daemon analysis", path: "docs/COMPONENT_1_ANALYSIS.md", note: "The eBPF daemon layer in depth" },
       { label: "Topology", path: "docs/TOPOLOGY_FEATURE.md", note: "Connection graph and visualisation" },
     ],
   },
@@ -32,12 +32,12 @@ const groups: { title: string; icon: IconName; docs: { label: string; path: stri
     title: "Features",
     icon: "bolt",
     docs: [
-      { label: "Traffic routing", path: "docs/COMPONENT2-README.md", note: "Policies, best-pod selection, eBPF DNAT" },
-      { label: "Autoscaling", path: "docs/COMPONENT3-SCALING.md", note: "Telemetry-driven scaling rules" },
-      { label: "Node-to-node communication", path: "docs/COMPONENT4_QUICK_GUIDE.md", note: "Broadcast, unicast, multicast" },
+      { label: "Adaptive traffic routing", path: "docs/COMPONENT2-README.md", note: "Policies, best-pod selection, eBPF DNAT" },
+      { label: "Scaling & scheduling", path: "docs/COMPONENT3-SCALING.md", note: "Metric-driven scaling rules and pod placement" },
+      { label: "Multi-node coordination", path: "docs/COMPONENT4_QUICK_GUIDE.md", note: "Broadcast, unicast, multicast between nodes" },
       { label: "eBPF actions", path: "docs/EBPF_ACTIONS_GUIDE.md", note: "Acting on pods from the kernel" },
-      { label: "Extensions: SPI and UI", path: "docs/EXTENSIONS_SPI_AND_UI.md", note: "Write your own extension" },
-      { label: "Container-level metrics", path: "docs/CONTAINER_METRICS_STATUS.md", note: "Per-container attribution" },
+      { label: "SPI & extensions", path: "docs/EXTENSIONS_SPI_AND_UI.md", note: "Write a plugin for the unified SPI" },
+      { label: "Node, pod & container metrics", path: "docs/CONTAINER_METRICS_STATUS.md", note: "Per-container attribution" },
     ],
   },
   {

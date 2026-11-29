@@ -5,7 +5,6 @@ import { Icon } from "@/components/Icon";
 import { features } from "@/lib/features";
 import { site } from "@/lib/site";
 import { useCases } from "@/lib/use-cases";
-import { milestones, statusLabel } from "@/lib/roadmap";
 
 const stats = [
   { value: "0", label: "Sidecars per pod", note: "One DaemonSet per node instead" },
@@ -34,22 +33,18 @@ const pipeline = [
   {
     title: "Instrument",
     body: "Verified eBPF programs attach to kprobes, tracepoints and cgroup hooks on every node.",
-    tag: "kprobe/udp_sendmsg",
   },
   {
     title: "Collect",
     body: "Events stream through ring buffers to the Go daemon, which maps IPs and PIDs to pods and containers.",
-    tag: "ringbuf.NewReader()",
   },
   {
     title: "Decide",
     body: "Scaling rules are checked every five seconds. Routing policies run on demand or from your alerting pipeline.",
-    tag: "POST /evaluate",
   },
   {
     title: "Act",
     body: "Redirect traffic, resize deployments, place pods and alert your team. Every action is recorded.",
-    tag: "cgroup/connect4 DNAT",
   },
 ];
 
@@ -62,14 +57,38 @@ const tech = [
   { name: "Next.js console", c: "#111827" },
 ];
 
-const aiTeaser = [
-  { kind: "Scaling", icon: "scale", title: "Scale checkout from 4 to 6 replicas", why: "DNS latency 4× baseline while CPU is 41%", confidence: 92 },
-  { kind: "Routing", icon: "route", title: "Shift search traffic off worker-3", why: "Disk I/O latency 8× normal on that node", confidence: 87 },
-  { kind: "Investigate", icon: "search", title: "Check payments network on worker-1", why: "Retransmits rising on one node only", confidence: 64 },
+const metricLevels = [
+  {
+    icon: "server",
+    level: "Node level",
+    items: ["CPU, memory and network counters", "TCP/UDP socket counts", "Packet distribution & NAT conntrack", "Node disk-I/O latency"],
+  },
+  {
+    icon: "boxes",
+    level: "Pod level",
+    items: ["DNS query latency", "TCP connect time & RTT", "Retransmits and packet loss", "Service-to-service connections"],
+  },
+  {
+    icon: "package",
+    level: "Container level",
+    items: ["CPU scheduling (run-queue) latency", "Disk read/write operations", "Disk bytes and latency", "PID-namespace attribution"],
+  },
 ] as const;
 
-const upcoming = milestones.filter((m) => m.status !== "shipped").slice(0, 6);
-const shippedCount = milestones.filter((m) => m.status === "shipped").length;
+const spiParts = [
+  {
+    icon: "layers",
+    title: "SPI",
+    what: "One unified, bidirectional interface between KernelEye and every plugin. KernelEye sends metrics and settings to plugins; plugins send alerts and actions back.",
+    how: "Built in. Every plugin connects through it, so the core never depends on a specific plugin.",
+  },
+  {
+    icon: "plug",
+    title: "Extensions",
+    what: "Plugins that add a capability on top of the SPI, such as the built-in Notification extension for Slack, Teams, webhook and email alerts.",
+    how: "Write a plugin that implements the SPI, register it, then configure it in the console. No core code changes.",
+  },
+] as const;
 
 export default function Home() {
   return (
@@ -98,7 +117,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="hero-install">
-              <span className="prompt">$</span> kubectl apply -f k8s/daemonset.yaml
+              <span className="prompt">$</span> helm install kerneleye ./charts/kerneleye -n ebpf-telemetry
             </div>
           </div>
           <HeroVisual />
@@ -127,8 +146,8 @@ export default function Home() {
             <span className="kicker">Platform</span>
             <h2>One kernel data plane. Five capabilities.</h2>
             <p className="section-lead">
-              Every component reads from the same kernel telemetry. Observability, routing, scaling and federation
-              all work from the same numbers.
+              Multi-node coordination, scaling, scheduling, routing and SPI extensions all work from the same
+              kernel-level metrics.
             </p>
           </div>
           <FeatureTabs items={features} />
@@ -210,7 +229,6 @@ export default function Home() {
               <div key={p.title} className="pipe-step">
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
-                <span className="tag">{p.tag}</span>
               </div>
             ))}
           </div>
@@ -222,73 +240,73 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- AI TEASER ---------------- */}
+      {/* ---------------- METRICS ---------------- */}
       <section className="section">
-        <div className="container split">
-          <div>
-            <span className="eyebrow">
-              <span className="pill">Coming soon</span> KernelEye AI
-            </span>
-            <h2>
-              Suggestions you can <span className="grad-text">review, trust and apply.</span>
-            </h2>
-            <p className="section-lead">
-              KernelEye AI will turn kernel telemetry into concrete routing and scaling changes, each with its
-              evidence, a confidence score and an approve button.
-            </p>
-            <div className="hero-ctas" style={{ marginTop: 28 }}>
-              <Link href="/ai/" className="btn btn-primary">
-                Try the interactive preview <Icon name="arrow" size={18} />
-              </Link>
-            </div>
-          </div>
-          <div className="ai-teaser">
-            {aiTeaser.map((s) => (
-              <div key={s.title} className="ai-teaser-item">
-                <span className={`kind ${s.kind.toLowerCase()}`}>
-                  <Icon name={s.icon} size={14} /> {s.kind}
-                </span>
-                <strong>{s.title}</strong>
-                <span className="muted small">{s.why}</span>
-                <span className="confidence">
-                  <span className="meter">
-                    <span style={{ width: `${s.confidence}%` }} />
-                  </span>
-                  {s.confidence}%
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- ROADMAP TEASER ---------------- */}
-      <section className="section section-soft">
         <div className="container">
-          <div className="section-head">
-            <span className="kicker">Roadmap</span>
-            <h2>Where KernelEye is going</h2>
+          <div className="section-head center">
+            <span className="kicker">Metrics collection</span>
+            <h2>Metrics at node, pod and container level</h2>
             <p className="section-lead">
-              {shippedCount} milestones shipped since December 2025. This is what comes next.
+              Every kernel event is tagged with the node, pod and container it came from. Coordination, scaling, scheduling and
+              routing all work from these metrics.
             </p>
           </div>
           <div className="grid-3">
-            {upcoming.map((m) => (
-              <div key={m.title} className="card">
-                <div className="card-row">
-                  <span className="card-icon">
-                    <Icon name={m.icon} />
-                  </span>
-                  <span className={`status-pill ${m.status}`}>{statusLabel[m.status]}</span>
-                </div>
-                <h3>{m.title}</h3>
-                <p>{m.body}</p>
+            {metricLevels.map((m) => (
+              <div key={m.level} className="card">
+                <span className="card-icon">
+                  <Icon name={m.icon} />
+                </span>
+                <h3>{m.level}</h3>
+                <ul className="checklist">
+                  {m.items.map((it) => (
+                    <li key={it}>
+                      <Icon name="check" size={18} />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p style={{ textAlign: "center", marginTop: 32 }}>
+            <Link href="/features/metrics/" className="btn btn-ghost">
+              Explore metrics collection <Icon name="arrow" size={16} />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------------- SPI ---------------- */}
+      <section className="section section-soft">
+        <div className="container">
+          <div className="section-head">
+            <span className="kicker">SPI &amp; extensions</span>
+            <h2>
+              Add features as <span className="grad-text">plugins, not patches.</span>
+            </h2>
+            <p className="section-lead">
+              The SPI is the interface. Extensions are the plugins built on it. Together they let you add new
+              capabilities without changing KernelEye&apos;s core code.
+            </p>
+          </div>
+          <div className="grid-2">
+            {spiParts.map((p) => (
+              <div key={p.title} className="card">
+                <span className="card-icon">
+                  <Icon name={p.icon} />
+                </span>
+                <h3>{p.title}</h3>
+                <h4 className="part-label">What it does</h4>
+                <p>{p.what}</p>
+                <h4 className="part-label">How</h4>
+                <p>{p.how}</p>
               </div>
             ))}
           </div>
           <p style={{ marginTop: 32 }}>
-            <Link href="/roadmap/" className="btn btn-ghost">
-              View the full roadmap <Icon name="arrow" size={16} />
+            <Link href="/features/extensions/" className="btn btn-primary">
+              Explore SPI &amp; extensions <Icon name="arrow" size={18} />
             </Link>
           </p>
         </div>
@@ -318,13 +336,13 @@ export default function Home() {
             <div>
               <h2>Put kernel telemetry to work on your cluster.</h2>
               <p>
-                Push one image, apply one DaemonSet and connect MongoDB. Then add alerts, scaling rules and
-                routing policies at your own pace.
+                Install with one Helm chart in 10 to 15 minutes. Then add alerts, scaling rules and routing
+                policies at your own pace.
               </p>
             </div>
             <div className="cta-actions">
               <Link href="/get-started/" className="btn btn-primary">
-                <Icon name="rocket" size={18} /> Deploy guide
+                <Icon name="rocket" size={18} /> Installation guide
               </Link>
               <a href={site.repo} className="btn btn-ghost" target="_blank" rel="noreferrer">
                 <Icon name="github" size={18} /> Star on GitHub

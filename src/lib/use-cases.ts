@@ -9,7 +9,6 @@ export interface UseCase {
   solution: string;
   outcomes: string[];
   features: string[]; // feature slugs
-  example: { title: string; lang: string; body: string };
 }
 
 export const useCases: UseCase[] = [
@@ -27,24 +26,7 @@ export const useCases: UseCase[] = [
       "New replicas avoid nodes that are already struggling",
       "Every scale event records the metric value that triggered it",
     ],
-    features: ["autoscaling", "observability"],
-    example: {
-      title: "POST /api/scaling/rules",
-      lang: "json",
-      body: `{
-  "namespace": "shop",
-  "deployment": "checkout",
-  "metric": "dns_latency",
-  "operator": ">",
-  "threshold": 500,
-  "action": "scale_up",
-  "step": 2,
-  "minReplicas": 3,
-  "maxReplicas": 20,
-  "useCustomScheduler": true,
-  "enabled": true
-}`,
-    },
+    features: ["scaling", "metrics"],
   },
   {
     id: "sidecar-cost",
@@ -60,17 +42,7 @@ export const useCases: UseCase[] = [
       "Agent upgrades never restart application pods",
       "Service-to-service connection map with no code changes",
     ],
-    features: ["observability"],
-    example: {
-      title: "Upgrade the agent, not your workloads",
-      lang: "bash",
-      body: `kubectl -n ebpf-telemetry set image ds/ebpf-daemon \\
-  daemon=registry.example.com/kerneleye/daemon:0.2.0
-kubectl -n ebpf-telemetry rollout status ds/ebpf-daemon
-
-# application pods are untouched
-kubectl get pods -n payments -o wide`,
-    },
+    features: ["metrics"],
   },
   {
     id: "noisy-neighbour",
@@ -86,19 +58,7 @@ kubectl get pods -n payments -o wide`,
       "Traffic shifted off the hot node automatically, with a TTL",
       "Evidence to right-size or isolate the heavy tenant",
     ],
-    features: ["observability", "routing"],
-    example: {
-      title: "Who is hurting this node?",
-      lang: "bash",
-      body: `# per-container disk latency and ops
-curl -s http://ebpf-daemon.ebpf-telemetry:8080/api/disk/containers
-
-# per-container CPU run-queue latency
-curl -s http://ebpf-daemon.ebpf-telemetry:8080/api/sched/containers
-
-# shift traffic for 5 minutes
-curl -X POST http://ebpf-daemon.ebpf-telemetry:8080/api/policies/api-io-guard/evaluate`,
-    },
+    features: ["metrics", "routing"],
   },
   {
     id: "on-call",
@@ -114,22 +74,7 @@ curl -X POST http://ebpf-daemon.ebpf-telemetry:8080/api/policies/api-io-guard/ev
       "Slack, Teams, webhook and SMTP delivery out of the box",
       "Prometheus endpoint for Grafana and Alertmanager",
     ],
-    features: ["extensions", "observability"],
-    example: {
-      title: "Scrape with Prometheus",
-      lang: "yaml",
-      body: `# The DaemonSet pods are already annotated:
-#   prometheus.io/scrape: "true"
-#   prometheus.io/port:   "8080"
-#   prometheus.io/path:   "/metrics"
-scrape_configs:
-  - job_name: kerneleye
-    kubernetes_sd_configs: [{ role: pod }]
-    relabel_configs:
-      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
-        action: keep
-        regex: "true"`,
-    },
+    features: ["extensions", "metrics"],
   },
   {
     id: "edge",
@@ -145,16 +90,7 @@ scrape_configs:
       "Typed events: METRIC_UPDATE, STATE_UPDATE, SCHEDULING…",
       "Full message log per node for debugging",
     ],
-    features: ["federation"],
-    example: {
-      title: "POST /api/comm/multicast",
-      lang: "json",
-      body: `{
-  "event": "STATE_UPDATE",
-  "targets": ["edge-node-2", "edge-node-3"],
-  "payload": { "site": "store-114", "uplink": "degraded" }
-}`,
-    },
+    features: ["coordination"],
   },
   {
     id: "realtime",
@@ -170,13 +106,6 @@ scrape_configs:
       "Slow replicas taken out of the path at connect()",
       "Live service-to-service topology",
     ],
-    features: ["routing", "observability"],
-    example: {
-      title: "Per-pod connection latency",
-      lang: "bash",
-      body: `curl -s http://ebpf-daemon.ebpf-telemetry:8080/api/rtt/pods
-curl -s http://ebpf-daemon.ebpf-telemetry:8080/api/dns/pods
-curl -s http://ebpf-daemon.ebpf-telemetry:8080/api/connections/topology`,
-    },
+    features: ["routing", "metrics"],
   },
 ];

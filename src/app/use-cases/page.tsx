@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CodeBlock } from "@/components/CodeBlock";
 import { Icon } from "@/components/Icon";
 import { features } from "@/lib/features";
 import { useCases } from "@/lib/use-cases";
@@ -23,8 +22,8 @@ export default function UseCases() {
           <span className="kicker">Use cases</span>
           <h1>Built for problems you already have</h1>
           <p>
-            From flash-sale traffic to noisy tenants and edge sites, here is how teams put kernel telemetry to work.
-            Each scenario uses the real API, so you can copy it.
+            From flash-sale traffic to noisy tenants and edge sites, here is how teams put kernel-level metrics to
+            work.
           </p>
           <div className="usecase-index">
             {useCases.map((u) => (
@@ -53,6 +52,9 @@ export default function UseCases() {
               <p className="section-lead">{u.problem}</p>
               <h3 className="usecase-label">With KernelEye</h3>
               <p className="section-lead">{u.solution}</p>
+            </div>
+            <div className="card usecase-outcomes">
+              <h3 className="usecase-label" style={{ marginTop: 0 }}>Outcomes</h3>
               <ul className="checklist">
                 {u.outcomes.map((o) => (
                   <li key={o}>
@@ -61,6 +63,7 @@ export default function UseCases() {
                   </li>
                 ))}
               </ul>
+              <h3 className="usecase-label">Features used</h3>
               <div className="feature-tags">
                 {u.features.map((slug) => {
                   const f = featureName(slug);
@@ -72,7 +75,6 @@ export default function UseCases() {
                 })}
               </div>
             </div>
-            <CodeBlock title={u.example.title} lang={u.example.lang} code={u.example.body} />
           </div>
         </section>
       ))}
@@ -86,7 +88,7 @@ export default function UseCases() {
             </div>
             <div className="cta-actions">
               <Link href="/get-started/" className="btn btn-primary">
-                Deploy guide <Icon name="arrow" size={18} />
+                Installation guide <Icon name="arrow" size={18} />
               </Link>
             </div>
           </div>

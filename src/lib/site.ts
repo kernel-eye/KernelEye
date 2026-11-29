@@ -7,10 +7,19 @@ export const site = {
   description:
     "KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel with eBPF, then uses that telemetry to route traffic, scale workloads and coordinate nodes. No sidecars, no application changes.",
   repo: "https://github.com/25-26J-434/k8s-runtime-aware-ebpf-orchestration",
-  projectId: "25-26J-434",
 };
 
-export const repoFile = (path: string) => `${site.repo}/blob/main/${path}`;
+/**
+ * Addresses shown in the installation guide. Placeholders for now, because the current
+ * registry and repository addresses contain the project number. Set the real values here.
+ */
+export const install = {
+  chart: "oci://<registry>/charts/kerneleye",
+  source: "<kerneleye-repository-url>",
+  sourceDir: "kerneleye",
+};
+
+export const repoFile =(path: string) => `${site.repo}/blob/main/${path}`;
 export const repoTree = (path: string) => `${site.repo}/tree/main/${path}`;
 /** Pre-filled GitHub issue, used as the contact channel until a sales inbox exists. */
 export const contactLink = (subject: string) =>
@@ -30,28 +39,18 @@ export interface NavEntry {
   items?: MenuLink[];
 }
 
-export const productMenu: MenuLink[] = [
-  ...features.map((f) => ({
-    label: f.name,
-    href: `/features/${f.slug}/`,
-    icon: f.icon,
-    description: f.summary,
-  })),
-  {
-    label: "KernelEye AI",
-    href: "/ai/",
-    icon: "sparkles",
-    description: "Suggested routing and scaling changes, explained in plain language.",
-    badge: "Soon",
-  },
-];
+export const productMenu: MenuLink[] = features.map((f) => ({
+  label: f.name,
+  href: `/features/${f.slug}/`,
+  icon: f.icon,
+  description: f.summary,
+}));
 
 export const resourcesMenu: MenuLink[] = [
-  { label: "Deploy guide", href: "/get-started/", icon: "rocket", description: "Install KernelEye on your cluster." },
+  { label: "Installation guide", href: "/get-started/", icon: "rocket", description: "Install KernelEye on your cluster with Helm." },
   { label: "Architecture", href: "/architecture/", icon: "layers", description: "How data flows from kernel to cluster." },
   { label: "Documentation", href: "/docs/", icon: "book", description: "Guides, references and runbooks." },
-  { label: "Roadmap", href: "/roadmap/", icon: "map", description: "What has shipped and what's next." },
-  { label: "About", href: "/about/", icon: "users", description: "The research and the team." },
+  { label: "About", href: "/about/", icon: "users", description: "The idea and the team behind it." },
 ];
 
 export const primaryNav: NavEntry[] = [

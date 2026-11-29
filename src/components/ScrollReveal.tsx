@@ -13,7 +13,6 @@ const SELECTOR = [
   ".split > *",
   ".cta",
   ".tabs",
-  ".timeline-item",
   ".plan",
 ].join(",");
 

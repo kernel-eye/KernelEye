@@ -9,7 +9,6 @@ export function Footer() {
         <div className="footer-brand">
           <Logo />
           <p>{site.tagline}. Kernel-level telemetry that drives routing, scaling and coordination.</p>
-          <p className="muted small">Research project {site.projectId} · Sri Lanka Institute of Information Technology</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -22,7 +21,7 @@ export function Footer() {
         <div>
           <h4>Learn</h4>
           <Link href="/use-cases/">Use Cases</Link>
-          <Link href="/get-started/">Deploy guide</Link>
+          <Link href="/get-started/">Installation guide</Link>
           <Link href="/architecture/">Architecture</Link>
           <Link href="/docs/">Documentation</Link>
           <a href={repoFile("docs/API_DOCUMENTATION.md")} target="_blank" rel="noreferrer">
@@ -33,7 +32,6 @@ export function Footer() {
           <h4>Company</h4>
           <Link href="/pricing/">Pricing</Link>
           <Link href="/enterprise/">Enterprise</Link>
-          <Link href="/roadmap/">Roadmap</Link>
           <Link href="/about/">About & Team</Link>
           <a href={site.repo} target="_blank" rel="noreferrer">
             GitHub

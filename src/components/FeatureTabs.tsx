@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Feature } from "@/lib/features";
-import { CodeBlock } from "./CodeBlock";
 import { Icon } from "./Icon";
 
 /** Tabbed tour of the features; data comes from lib/features.ts. */
@@ -47,21 +46,20 @@ export function FeatureTabs({ items }: { items: Feature[] }) {
         <div>
           <h3 className="tab-title">{f.headline}</h3>
           <p className="tab-intro">{f.summary}</p>
-          <ul className="checklist">
-            {f.highlights.slice(0, 4).map((h) => (
-              <li key={h.title}>
-                <Icon name="check" size={18} />
-                <span>
-                  <strong>{h.title}.</strong> {h.body}
-                </span>
-              </li>
-            ))}
-          </ul>
           <Link href={`/features/${f.slug}/`} className="btn btn-ghost" style={{ marginTop: 20 }}>
             Explore {f.name} <Icon name="arrow" size={16} />
           </Link>
         </div>
-        <CodeBlock title={f.code.title} lang={f.code.lang} code={f.code.body} />
+        <ul className="checklist tab-highlights">
+          {f.highlights.slice(0, 4).map((h) => (
+            <li key={h.title}>
+              <Icon name="check" size={18} />
+              <span>
+                <strong>{h.title}.</strong> {h.body}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
