@@ -1,4 +1,4 @@
-import { contactLink } from "./site";
+import { contactLink, site } from "./site";
 
 /**
  * Plans shown on /pricing. Paid tiers are not live yet: they carry an availability
@@ -22,7 +22,7 @@ export const plans: Plan[] = [
     id: "community",
     name: "Community",
     price: "Free",
-    priceNote: "Open source · MIT licence",
+    priceNote: `Open source · ${site.license} licence`,
     availability: "Available now",
     description: "Everything on this site today, self-hosted in your own cluster.",
     cta: { label: "Deploy now", href: "/get-started/" },
@@ -118,7 +118,7 @@ export const comparison: { group: string; rows: { label: string; values: [Cell, 
 export const pricingFaq: { q: string; a: string }[] = [
   {
     q: "Is KernelEye really free?",
-    a: "Yes. The Community edition is open source under the MIT licence and includes every capability available today. You can run it on as many nodes as you like.",
+    a: `Yes. The Community edition is open source under the ${site.license} licence and includes every capability available today. You can run it on as many nodes as you like.`,
   },
   {
     q: "When will Cloud and Enterprise be available?",

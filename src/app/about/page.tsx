@@ -1,3 +1,4 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
@@ -88,6 +89,7 @@ export default function About() {
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / About
@@ -159,7 +161,7 @@ export default function About() {
         <div className="container">
           <div className="cta">
             <div>
-              <h2>Open source, MIT licensed.</h2>
+              <h2>Open source, {site.license} licensed.</h2>
               <p>Read the code, open an issue, or build an extension on the SPI.</p>
             </div>
             <div className="cta-actions">

@@ -1,3 +1,4 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
@@ -29,6 +30,7 @@ export default function Pricing() {
   return (
     <>
       <section className="page-hero center-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <span className="kicker">Pricing</span>
           <h1>Start free. Scale when you&apos;re ready.</h1>

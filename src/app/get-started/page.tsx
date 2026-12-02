@@ -1,8 +1,9 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Icon } from "@/components/Icon";
-import { contactLink, install, repoFile } from "@/lib/site";
+import { contactLink, install } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Installation Guide",
@@ -164,6 +165,7 @@ export default function InstallationGuide() {
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / Installation guide
@@ -424,11 +426,7 @@ kubectl -n ${NS} get pods -l app.kubernetes.io/name=ebpf-daemon --no-headers | w
               </table>
             </div>
             <p>
-              The complete list is in{" "}
-              <a href={repoFile("charts/kerneleye/values.yaml")} target="_blank" rel="noreferrer">
-                charts/kerneleye/values.yaml
-              </a>
-              .
+              Every value is described in the <Link href="/docs/configuration/">configuration reference</Link>.
             </p>
             <p>
               Apply changes with <code>helm upgrade</code>. Use the same chart source as the installation:{" "}

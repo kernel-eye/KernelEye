@@ -1,9 +1,18 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { features, getFeature } from "@/lib/features";
-import { repoFile } from "@/lib/site";
+import { Diagram, type DiagramName } from "@/components/Diagrams";
+
+const featureDiagram: Record<string, DiagramName> = {
+  metrics: "node-view",
+  scaling: "scaling-loop",
+  routing: "routing",
+  extensions: "spi",
+  coordination: "coordination",
+};
 
 export const dynamicParams = false;
 
@@ -28,6 +37,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / <Link href="/#features">Features</Link> / {f.name}
@@ -45,9 +55,9 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               Install it <Icon name="arrow" size={18} />
             </Link>
             {f.docs[0] && (
-              <a href={repoFile(f.docs[0].path)} className="btn btn-ghost" target="_blank" rel="noreferrer">
+              <Link href={f.docs[0].href} className="btn btn-ghost">
                 <Icon name="book" size={18} /> Read the docs
-              </a>
+              </Link>
             )}
           </div>
         </div>
@@ -69,6 +79,18 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {featureDiagram[f.slug] && (
+        <section className="section section-soft">
+          <div className="container">
+            <div className="section-head">
+              <span className="kicker">Diagram</span>
+              <h2>How it fits together</h2>
+            </div>
+            <Diagram name={featureDiagram[f.slug]} />
+          </div>
+        </section>
+      )}
 
       {f.parts && (
         <section className="section section-soft">
@@ -121,15 +143,15 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             <h2>Go deeper</h2>
             <div style={{ display: "grid", gap: 12, marginTop: 28 }}>
               {f.docs.map((d) => (
-                <a key={d.path} href={repoFile(d.path)} className="doc-link" target="_blank" rel="noreferrer">
+                <Link key={d.href} href={d.href} className="doc-link">
                   <span className="card-icon">
                     <Icon name="book" size={18} />
                   </span>
                   <span>
                     <strong>{d.label}</strong>
-                    <small>Guide on GitHub</small>
+                    <small>Documentation</small>
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

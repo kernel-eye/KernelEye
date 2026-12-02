@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { FeatureTabs } from "@/components/FeatureTabs";
-import { HeroVisual } from "@/components/HeroVisual";
+import { Backdrop } from "@/components/Backdrop";
+import { Diagram } from "@/components/Diagrams";
+import { KernelEye } from "@/components/KernelEye";
+import { MetricsConsole } from "@/components/MetricsConsole";
+import { TechLogo, type TechName } from "@/components/TechLogos";
 import { Icon } from "@/components/Icon";
 import { features } from "@/lib/features";
 import { site } from "@/lib/site";
@@ -29,51 +33,14 @@ const kerneleye = [
   "Sees DNS, TCP, scheduler and disk events in the kernel",
 ];
 
-const pipeline = [
-  {
-    title: "Instrument",
-    body: "Verified eBPF programs attach to kprobes, tracepoints and cgroup hooks on every node.",
-  },
-  {
-    title: "Collect",
-    body: "Events stream through ring buffers to the Go daemon, which maps IPs and PIDs to pods and containers.",
-  },
-  {
-    title: "Decide",
-    body: "Scaling rules are checked every five seconds. Routing policies run on demand or from your alerting pipeline.",
-  },
-  {
-    title: "Act",
-    body: "Redirect traffic, resize deployments, place pods and alert your team. Every action is recorded.",
-  },
+const tech: { name: string; logo: TechName; role: string }[] = [
+  { name: "eBPF", logo: "ebpf", role: "kernel programs" },
+  { name: "Go", logo: "go", role: "node agent" },
+  { name: "Kubernetes", logo: "kubernetes", role: "orchestrator" },
+  { name: "MongoDB", logo: "mongodb", role: "rules & policies" },
+  { name: "Prometheus", logo: "prometheus", role: "metrics export" },
+  { name: "React", logo: "react", role: "web console" },
 ];
-
-const tech = [
-  { name: "eBPF / libbpf", c: "#f59e0b" },
-  { name: "Go", c: "#00add8" },
-  { name: "Kubernetes", c: "#326ce5" },
-  { name: "MongoDB", c: "#47a248" },
-  { name: "Prometheus", c: "#e6522c" },
-  { name: "Next.js console", c: "#111827" },
-];
-
-const metricLevels = [
-  {
-    icon: "server",
-    level: "Node level",
-    items: ["CPU, memory and network counters", "TCP/UDP socket counts", "Packet distribution & NAT conntrack", "Node disk-I/O latency"],
-  },
-  {
-    icon: "boxes",
-    level: "Pod level",
-    items: ["DNS query latency", "TCP connect time & RTT", "Retransmits and packet loss", "Service-to-service connections"],
-  },
-  {
-    icon: "package",
-    level: "Container level",
-    items: ["CPU scheduling (run-queue) latency", "Disk read/write operations", "Disk bytes and latency", "PID-namespace attribution"],
-  },
-] as const;
 
 const spiParts = [
   {
@@ -95,47 +62,40 @@ export default function Home() {
     <>
       {/* ---------------- HERO ---------------- */}
       <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">
-              <span className="pill">eBPF</span> Sidecar-less orchestration for Kubernetes
-            </span>
-            <h1>
-              See your cluster <span className="grad">from the kernel up.</span>
-            </h1>
-            <p className="hero-lead">
-              KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel. It then uses that
-              telemetry to route traffic, scale workloads and coordinate nodes, with no sidecars and no code
-              changes.
-            </p>
-            <div className="hero-ctas">
-              <Link href="/get-started/" className="btn btn-primary">
-                Get Started <Icon name="arrow" size={18} />
-              </Link>
-              <Link href="/architecture/" className="btn btn-ghost">
-                How it works
-              </Link>
+        <div className="hero-panel">
+          <Backdrop variant="hero" />
+          <div className="hero-grid">
+            <div>
+              <h1>See your cluster from inside the kernel.</h1>
+              <p className="hero-lead">
+                KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel, then uses it to route
+                traffic, scale workloads and coordinate nodes. No sidecars. No code changes.
+              </p>
+              <div className="hero-ctas">
+                <Link href="/get-started/" className="btn hero-btn-primary">
+                  Get started <Icon name="arrow" size={17} />
+                </Link>
+                <Link href="/architecture/" className="btn hero-btn-ghost">
+                  How it works
+                </Link>
+              </div>
+              <p className="hero-install">
+                <span aria-hidden="true">$</span> helm install kerneleye ./charts/kerneleye -n ebpf-telemetry
+              </p>
             </div>
-            <div className="hero-install">
-              <span className="prompt">$</span> helm install kerneleye ./charts/kerneleye -n ebpf-telemetry
+            <div className="hero-eye">
+              <KernelEye />
             </div>
           </div>
-          <HeroVisual />
-        </div>
-      </section>
-
-      {/* ---------------- STATS ---------------- */}
-      <section className="stats">
-        <div className="container">
-          <div className="stats-grid">
+          <dl className="hero-facts">
             {stats.map((s) => (
-              <div key={s.label} className="stat">
-                <div className="stat-value">{s.value}</div>
-                <div className="stat-label">{s.label}</div>
-                <div className="stat-note">{s.note}</div>
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+                <dd className="note">{s.note}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -164,18 +124,14 @@ export default function Home() {
               Real problems, solved with the signals your kernel already produces.
             </p>
           </div>
-          <div className="grid-3">
+          <div className="area-list">
             {useCases.map((u) => (
-              <Link key={u.id} href={`/use-cases/#${u.id}`} className="card usecase-card">
-                <span className="card-icon">
-                  <Icon name={u.icon} />
-                </span>
-                <div className="industry">{u.industry}</div>
-                <h3>{u.title}</h3>
-                <p>{u.outcomes[0]}.</p>
-                <span className="card-link">
-                  See how <Icon name="arrow" size={16} />
-                </span>
+              <Link key={u.id} href={`/use-cases/#${u.id}`} className="area-row">
+                <Icon name={u.icon} size={22} className="area-icon" />
+                <span className="area-industry">{u.industry}</span>
+                <span className="area-title">{u.title}</span>
+                <span className="area-outcome">{u.outcomes[0]}</span>
+                <Icon name="arrow" size={18} className="area-arrow" />
               </Link>
             ))}
           </div>
@@ -224,14 +180,7 @@ export default function Home() {
             <h2>From kernel event to cluster action</h2>
             <p className="section-lead">A single closed loop, running on every node.</p>
           </div>
-          <div className="pipeline">
-            {pipeline.map((p) => (
-              <div key={p.title} className="pipe-step">
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
-            ))}
-          </div>
+          <Diagram name="data-pipeline" caption={false} />
           <p style={{ textAlign: "center", marginTop: 36 }}>
             <Link href="/architecture/" className="btn btn-ghost">
               Explore the architecture <Icon name="arrow" size={16} />
@@ -251,24 +200,7 @@ export default function Home() {
               routing all work from these metrics.
             </p>
           </div>
-          <div className="grid-3">
-            {metricLevels.map((m) => (
-              <div key={m.level} className="card">
-                <span className="card-icon">
-                  <Icon name={m.icon} />
-                </span>
-                <h3>{m.level}</h3>
-                <ul className="checklist">
-                  {m.items.map((it) => (
-                    <li key={it}>
-                      <Icon name="check" size={18} />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <MetricsConsole />
           <p style={{ textAlign: "center", marginTop: 32 }}>
             <Link href="/features/metrics/" className="btn btn-ghost">
               Explore metrics collection <Icon name="arrow" size={16} />
@@ -321,9 +253,11 @@ export default function Home() {
           </div>
           <div className="tech-strip">
             {tech.map((t) => (
-              <span key={t.name} className="tech" style={{ "--c": t.c } as React.CSSProperties}>
-                <i /> {t.name}
-              </span>
+              <div key={t.name} className="tech">
+                <TechLogo name={t.logo} size={36} />
+                <span>{t.name}</span>
+                <small>{t.role}</small>
+              </div>
             ))}
           </div>
         </div>
@@ -333,6 +267,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="cta">
+            <Backdrop variant="cta" />
             <div>
               <h2>Put kernel telemetry to work on your cluster.</h2>
               <p>

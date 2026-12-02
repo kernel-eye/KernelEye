@@ -1,3 +1,4 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -15,6 +16,7 @@ export default function UseCases() {
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / Use Cases

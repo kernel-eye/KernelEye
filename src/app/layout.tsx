@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { getAllDocs } from "@/lib/docs";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Header />
+        <Header docs={getAllDocs().map((d) => ({ label: d.title, href: d.href, keywords: `${d.section} ${d.description}` }))} />
         <main>{children}</main>
         <Footer />
         <ScrollReveal />

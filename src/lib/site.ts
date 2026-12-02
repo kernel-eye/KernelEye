@@ -7,6 +7,8 @@ export const site = {
   description:
     "KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel with eBPF, then uses that telemetry to route traffic, scale workloads and coordinate nodes. No sidecars, no application changes.",
   repo: "https://github.com/25-26J-434/k8s-runtime-aware-ebpf-orchestration",
+  /** Open-source licence of the product repo. Change it here and every page follows. */
+  license: "MIT",
 };
 
 /**

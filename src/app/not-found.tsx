@@ -1,3 +1,4 @@
+import { Backdrop } from "@/components/Backdrop";
 import Link from "next/link";
 
 export default function NotFound() {

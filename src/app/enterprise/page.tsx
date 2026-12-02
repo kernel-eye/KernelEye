@@ -1,8 +1,9 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { Icon, type IconName } from "@/components/Icon";
-import { contactLink } from "@/lib/site";
+import { contactLink, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Enterprise",
@@ -64,7 +65,7 @@ const foundations: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "code",
     title: "Open source core",
-    body: "The agent is MIT licensed and auditable line by line, with no black-box binaries on your nodes.",
+    body: `The agent is ${site.license} licensed and auditable line by line, with no black-box binaries on your nodes.`,
   },
   {
     icon: "layers",
@@ -103,6 +104,7 @@ export default function Enterprise() {
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <span className="kicker">Enterprise</span>
           <h1>Kernel-level control for teams that can&apos;t afford surprises.</h1>

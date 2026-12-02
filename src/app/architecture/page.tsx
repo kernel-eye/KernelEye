@@ -1,11 +1,8 @@
+import { Backdrop } from "@/components/Backdrop";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
-import { repoFile } from "@/lib/site";
-import highLevel from "@/assets/high-level-architecture.png";
-import nodeView from "@/assets/cluster-node-logical-view.png";
-import spi from "@/assets/unified-spi-interface.png";
+import { Diagram } from "@/components/Diagrams";
 
 export const metadata: Metadata = {
   title: "Architecture",
@@ -56,6 +53,7 @@ export default function Architecture() {
   return (
     <>
       <section className="page-hero">
+        <Backdrop variant="page" />
         <div className="container">
           <div className="breadcrumb">
             <Link href="/">Home</Link> / Architecture
@@ -94,20 +92,17 @@ export default function Architecture() {
             <span className="kicker">System view</span>
             <h2>High-level architecture</h2>
             <p className="section-lead">
-              The management console, multi-node coordination, scaling and scheduling, and adaptive routing all sit on
-              a sidecar-less base feature provider and integrate through the Unified SPI.
+              One agent runs on every node, beside workloads that stay unchanged. Agents serve the console, call the
+              Kubernetes API, coordinate with each other directly and keep rules and policies in MongoDB.
             </p>
           </div>
-          <figure className="diagram">
-            <Image src={highLevel} alt="KernelEye high-level architecture" placeholder="blur" />
-            <figcaption>Components plug into a shared SPI on top of the eBPF base layer.</figcaption>
-          </figure>
+          <Diagram name="architecture" />
         </div>
       </section>
 
       <section className="section">
-        <div className="container split">
-          <div>
+        <div className="container">
+          <div className="section-head">
             <span className="kicker">Node view</span>
             <h2>Inside a cluster node</h2>
             <p className="section-lead">
@@ -126,9 +121,9 @@ export default function Architecture() {
               </li>
             </ul>
           </div>
-          <figure className="diagram">
-            <Image src={nodeView} alt="Cluster node logical view" placeholder="blur" />
-          </figure>
+        </div>
+        <div className="container" style={{ marginTop: 48 }}>
+          <Diagram name="node-view" />
         </div>
       </section>
 
@@ -162,20 +157,15 @@ export default function Architecture() {
             <span className="kicker">Extensibility</span>
             <h2>Unified SPI interface</h2>
             <p className="section-lead">
-              Three layers: plugins and the core engine in user space; the verifier, runtime and maps in the eBPF
-              layer; and the kernel hook points for networking, tracing, security, storage and scheduling.
+              Every plugin talks to KernelEye through the same interface. The core sends metrics and settings down;
+              plugins send alerts and actions back up.
             </p>
           </div>
-          <figure className="diagram">
-            <Image src={spi} alt="Unified SPI interface architecture" placeholder="blur" />
-            <figcaption>
-              Execution engine, base plugins and plugin registry over the eBPF verifier, runtime and maps.
-            </figcaption>
-          </figure>
+          <Diagram name="spi" />
           <p style={{ marginTop: 28 }}>
-            <a href={repoFile("docs/ARCHITECTURE.md")} className="btn btn-ghost" target="_blank" rel="noreferrer">
-              <Icon name="book" size={18} /> Full architecture document
-            </a>
+            <Link href="/docs/architecture/" className="btn btn-ghost">
+              <Icon name="book" size={18} /> Read the architecture docs
+            </Link>
           </p>
         </div>
       </section>

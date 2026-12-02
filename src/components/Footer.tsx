@@ -24,9 +24,7 @@ export function Footer() {
           <Link href="/get-started/">Installation guide</Link>
           <Link href="/architecture/">Architecture</Link>
           <Link href="/docs/">Documentation</Link>
-          <a href={repoFile("docs/API_DOCUMENTATION.md")} target="_blank" rel="noreferrer">
-            API Reference
-          </a>
+          <Link href="/docs/rest-api/">API Reference</Link>
         </div>
         <div>
           <h4>Company</h4>
@@ -39,7 +37,13 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} The KernelEye authors. Released under the MIT License.</span>
+        <span>
+          © {new Date().getFullYear()} The KernelEye authors. Released under the{" "}
+          <a href={repoFile("LICENSE")} target="_blank" rel="noreferrer">
+            {site.license} License
+          </a>
+          .
+        </span>
         <span>Built with eBPF, Go and Kubernetes.</span>
       </div>
     </footer>

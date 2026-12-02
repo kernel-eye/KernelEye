@@ -22,7 +22,8 @@ export interface Feature {
   steps: string[];
   /** Optional sub-sections, each explained separately (what it does / how to use it). */
   parts?: FeaturePart[];
-  docs: { label: string; path: string }[];
+  /** Links into the on-site documentation (/docs/...). */
+  docs: { label: string; href: string }[];
 }
 
 export const features: Feature[] = [
@@ -68,8 +69,9 @@ export const features: Feature[] = [
       "Metrics are shared with coordination, scaling, routing and the console.",
     ],
     docs: [
-      { label: "Node, pod & container metrics", path: "docs/CONTAINER_METRICS_STATUS.md" },
-      { label: "Codebase guide", path: "docs/CODEBASE_GUIDE.md" },
+      { label: "Metrics collection", href: "/docs/metrics/" },
+      { label: "Metric attribution", href: "/docs/metric-attribution/" },
+      { label: "eBPF programs", href: "/docs/ebpf-programs/" },
     ],
   },
   {
@@ -138,7 +140,8 @@ export const features: Feature[] = [
       },
     ],
     docs: [
-      { label: "Scaling & scheduling guide", path: "docs/COMPONENT3-SCALING.md" },
+      { label: "Autoscaling", href: "/docs/autoscaling/" },
+      { label: "Scheduling", href: "/docs/scheduling/" },
     ],
   },
   {
@@ -183,8 +186,8 @@ export const features: Feature[] = [
       "When the time limit passes the redirect is removed.",
     ],
     docs: [
-      { label: "Adaptive routing guide", path: "docs/COMPONENT2-README.md" },
-      { label: "Connection topology", path: "docs/TOPOLOGY_FEATURE.md" },
+      { label: "Adaptive traffic routing", href: "/docs/traffic-routing/" },
+      { label: "Connection topology", href: "/docs/topology/" },
     ],
   },
   {
@@ -245,8 +248,8 @@ export const features: Feature[] = [
       },
     ],
     docs: [
-      { label: "SPI & extensions guide", path: "docs/EXTENSIONS_SPI_AND_UI.md" },
-      { label: "Extension package README", path: "daemon/pkg/extensions/README.md" },
+      { label: "SPI & extensions", href: "/docs/spi-extensions/" },
+      { label: "Notifications", href: "/docs/notifications/" },
     ],
   },
   {
@@ -291,8 +294,8 @@ export const features: Feature[] = [
       "Each receiving node applies the decision locally and logs the message.",
     ],
     docs: [
-      { label: "Multi-node coordination guide", path: "docs/COMPONENT4_QUICK_GUIDE.md" },
-      { label: "Architecture", path: "docs/ARCHITECTURE.md" },
+      { label: "Multi-node coordination", href: "/docs/multi-node-coordination/" },
+      { label: "Architecture", href: "/docs/architecture/" },
     ],
   },
 ];

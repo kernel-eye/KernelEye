@@ -6,7 +6,7 @@ import { searchIndex } from "@/lib/site";
 import { useCases } from "@/lib/use-cases";
 import { Icon } from "./Icon";
 
-const groupOrder = ["Pages", "Product", "Use cases", "Resources"];
+const groupOrder = ["Pages", "Product", "Docs", "Use cases", "Resources"];
 
 const entries = [
   ...searchIndex,
@@ -17,19 +17,36 @@ const entries = [
     group: "Use cases",
     keywords: `${u.industry} ${u.problem}`,
   })),
-].sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group));
+];
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CommandPalette({
+  open,
+  onClose,
+  docs = [],
+}: {
+  open: boolean;
+  onClose: () => void;
+  docs?: { label: string; href: string; keywords: string }[];
+}) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const all = useMemo(
+    () =>
+      [...entries, ...docs.map((d) => ({ ...d, icon: "book" as const, group: "Docs" }))].sort(
+        (a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group),
+      ),
+    [docs],
+  );
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return entries;
-    return entries.filter((e) => `${e.label} ${e.group} ${e.keywords ?? ""}`.toLowerCase().includes(q));
-  }, [query]);
+    // With no query, list pages only; docs appear once the visitor types.
+    if (!q) return all.filter((e) => e.group !== "Docs");
+    return all.filter((e) => `${e.label} ${e.group} ${e.keywords ?? ""}`.toLowerCase().includes(q));
+  }, [query, all]);
 
   useEffect(() => {
     if (!open) return;

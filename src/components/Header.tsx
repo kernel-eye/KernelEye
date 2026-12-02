@@ -9,7 +9,13 @@ import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Header() {
+export interface DocSearchEntry {
+  label: string;
+  href: string;
+  keywords: string;
+}
+
+export function Header({ docs = [] }: { docs?: DocSearchEntry[] }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -151,7 +157,7 @@ export function Header() {
         </nav>
       )}
 
-      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
     </header>
   );
 }
