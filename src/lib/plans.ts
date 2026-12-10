@@ -1,18 +1,23 @@
 import { contactLink, site } from "./site";
 
 /**
- * Plans shown on /pricing. Paid tiers are not live yet: they carry an availability
- * label instead of a price. Set `price` once pricing is decided.
+ * Plans shown on /pricing: the open-core model. Community is the free open-source core;
+ * Enterprise and Cloud Marketplace are priced per server per month; OEM is a partner agreement.
+ * Paid tiers are not live yet, so each carries an availability label.
  */
 export interface Plan {
   id: string;
   name: string;
   price: string;
+  /** Shown after the price, e.g. "/ server / month". */
+  priceUnit?: string;
   priceNote: string;
   availability: "Available now" | "Early access" | "Planned";
   description: string;
   cta: { label: string; href: string; external?: boolean };
   highlight?: boolean;
+  /** Small label on the card's top edge, e.g. "Recommended". */
+  badge?: string;
   includesFrom?: string;
   features: string[];
 }
@@ -21,96 +26,114 @@ export const plans: Plan[] = [
   {
     id: "community",
     name: "Community",
-    price: "Free",
-    priceNote: `Open source · ${site.license} licence`,
+    price: "$0",
+    priceNote: `Free forever · ${site.license} licence`,
     availability: "Available now",
-    description: "Everything on this site today, self-hosted in your own cluster.",
+    description: "The open-source core, self-hosted in your cluster.",
     cta: { label: "Deploy now", href: "/get-started/" },
     features: [
-      "Metrics collection at node, pod and container level",
-      "Scaling and metric-aware scheduling",
+      "Node, pod & container metrics",
+      "Scaling & smart scheduling",
       "Adaptive traffic routing",
-      "SPI & extensions, with Slack/Teams/email alerts",
-      "Multi-node coordination",
+      "Plugins with Slack/Teams alerts",
       "Web console",
-      "Community support on GitHub",
-    ],
-  },
-  {
-    id: "cloud",
-    name: "Cloud",
-    price: "Coming soon",
-    priceNote: "Usage-based billing",
-    availability: "Early access",
-    description: "A hosted console with history and team accounts. You run only the agent.",
-    cta: { label: "Join the waitlist", href: contactLink("Cloud early access"), external: true },
-    highlight: true,
-    includesFrom: "Community",
-    features: [
-      "Hosted, always-up-to-date console",
-      "Historical telemetry and trend baselines",
-      "Team accounts with roles",
-      "Self-serve billing and invoices",
-      "Email support",
+      "Community support",
     ],
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    price: "Custom",
-    priceNote: "Annual agreement",
-    availability: "Planned",
-    description: "For regulated, multi-cluster and air-gapped environments.",
+    price: "$25",
+    priceUnit: "/ server / month",
+    priceNote: "Self-hosted · billed annually",
+    availability: "Early access",
+    description: "Governance and support for production teams.",
     cta: { label: "Talk to us", href: "/enterprise/" },
-    includesFrom: "Cloud",
+    highlight: true,
+    badge: "Recommended",
+    includesFrom: "Community",
     features: [
-      "SSO/SAML and fine-grained RBAC",
-      "Audit log for every automated action",
+      "SSO/SAML & RBAC",
+      "Audit log & approvals",
       "Multi-cluster console",
       "Air-gapped installs",
-      "Approval workflows for automated actions",
-      "Support with an SLA and a named engineer",
+      "SLA & a named engineer",
+    ],
+  },
+  {
+    id: "marketplace",
+    name: "Cloud Marketplace",
+    price: "$30",
+    priceUnit: "/ server / month",
+    priceNote: "Billed monthly by your cloud",
+    availability: "Planned",
+    description: "Buy on AWS, Azure or Google Cloud.",
+    cta: { label: "Join the waitlist", href: contactLink("Cloud Marketplace early access"), external: true },
+    includesFrom: "Enterprise",
+    features: [
+      "One-click marketplace install",
+      "On your existing cloud bill",
+      "Counts toward committed spend",
+      "Hosted console & history",
+      "Managed upgrades",
+    ],
+  },
+  {
+    id: "oem",
+    name: "OEM",
+    price: "Custom",
+    priceNote: "Partner agreement",
+    availability: "Planned",
+    description: "For cloud and telecom partners.",
+    cta: { label: "Become a partner", href: contactLink("OEM partnership"), external: true },
+    includesFrom: "Enterprise",
+    features: [
+      "Embed & white-label rights",
+      "Volume licensing",
+      "Partner engineering team",
+      "Joint roadmap & co-marketing",
     ],
   },
 ];
 
 export type Cell = boolean | string;
 
-export const comparison: { group: string; rows: { label: string; values: [Cell, Cell, Cell] }[] }[] = [
+export const comparison: { group: string; rows: { label: string; values: [Cell, Cell, Cell, Cell] }[] }[] = [
   {
     group: "Platform",
     rows: [
-      { label: "Metrics collection (node, pod, container)", values: [true, true, true] },
-      { label: "Scaling & scheduling", values: [true, true, true] },
-      { label: "Adaptive traffic routing", values: [true, true, true] },
-      { label: "SPI & extensions", values: [true, true, true] },
-      { label: "Multi-node coordination", values: [true, true, true] },
-      { label: "Nodes", values: ["Unlimited", "Usage-based", "Unlimited"] },
+      { label: "Metrics collection (node, pod, container)", values: [true, true, true, true] },
+      { label: "Scaling & scheduling", values: [true, true, true, true] },
+      { label: "Adaptive traffic routing", values: [true, true, true, true] },
+      { label: "SPI & extensions", values: [true, true, true, true] },
+      { label: "Multi-node coordination", values: [true, true, true, true] },
+      { label: "Price", values: ["$0", "$25 / server / mo", "$30 / server / mo", "Custom"] },
     ],
   },
   {
     group: "Insights",
     rows: [
-      { label: "Rule-based pod recommendations", values: [true, true, true] },
-      { label: "Historical baselines", values: [false, true, true] },
-      { label: "Approval workflows", values: [false, false, true] },
+      { label: "Rule-based pod recommendations", values: [true, true, true, true] },
+      { label: "Historical baselines", values: [false, true, true, true] },
+      { label: "Approval workflows", values: [false, true, true, true] },
     ],
   },
   {
     group: "Security & operations",
     rows: [
-      { label: "Data stays in your cluster", values: [true, "Metrics only", true] },
-      { label: "Team accounts & roles", values: [false, true, true] },
-      { label: "SSO / SAML", values: [false, false, true] },
-      { label: "Audit log", values: [false, false, true] },
-      { label: "Air-gapped install", values: [false, false, true] },
+      { label: "Data stays in your cluster", values: [true, true, "Console metrics only", true] },
+      { label: "SSO / SAML & RBAC", values: [false, true, true, true] },
+      { label: "Audit log", values: [false, true, true, true] },
+      { label: "Air-gapped install", values: [false, true, false, true] },
+      { label: "Billed on your cloud bill", values: [false, false, true, false] },
+      { label: "White-label & embedding", values: [false, false, false, true] },
     ],
   },
   {
     group: "Support",
     rows: [
-      { label: "Support channel", values: ["GitHub", "Email", "Dedicated"] },
-      { label: "Response-time SLA", values: [false, false, true] },
+      { label: "Support channel", values: ["GitHub", "Dedicated", "Dedicated", "Partner engineering"] },
+      { label: "Response-time SLA", values: [false, true, true, true] },
     ],
   },
 ];
@@ -118,22 +141,26 @@ export const comparison: { group: string; rows: { label: string; values: [Cell, 
 export const pricingFaq: { q: string; a: string }[] = [
   {
     q: "Is KernelEye really free?",
-    a: `Yes. The Community edition is open source under the ${site.license} licence and includes every capability available today. You can run it on as many nodes as you like.`,
+    a: `Yes. KernelEye is open core: the Community edition is open source under the ${site.license} licence and includes every core capability. You can run it on as many servers as you like, and it will stay free.`,
   },
   {
-    q: "When will Cloud and Enterprise be available?",
-    a: "Both are planned. Cloud will open to early-access users first. Join the waitlist and we will contact you when a spot opens.",
+    q: "How does billing work?",
+    a: "Enterprise is $25 per server per month, billed annually under a self-hosted licence. Cloud Marketplace is $30 per server per month, billed monthly through your AWS, Azure or Google Cloud account. OEM partners agree custom terms.",
   },
   {
-    q: "How will billing work?",
-    a: "The hosted Cloud plan is planned to use usage-based billing with monthly invoices. Exact pricing will be published before launch, and the Community edition will stay free.",
+    q: "What counts as a server?",
+    a: "Each Kubernetes node running the KernelEye agent counts as one server. The agent runs as one pod per node, so the count matches your node count.",
+  },
+  {
+    q: "When will the paid plans be available?",
+    a: "Enterprise opens to early-access customers first, followed by Cloud Marketplace and OEM. Talk to us or join the waitlist and we will contact you when a spot opens.",
   },
   {
     q: "Does my telemetry leave the cluster?",
-    a: "Not with Community or Enterprise: everything runs inside your cluster. Cloud sends aggregated metrics to the hosted console. Payloads and secrets never leave the cluster.",
+    a: "Not with Community, Enterprise or OEM: everything runs inside your infrastructure. With Cloud Marketplace, only aggregated metrics go to the hosted console. Payloads and secrets never leave the cluster.",
   },
   {
     q: "Can I move from Community to a paid plan later?",
-    a: "Yes. Paid plans use the same in-cluster agent, so upgrading means connecting it rather than reinstalling.",
+    a: "Yes. Every plan uses the same in-cluster agent, so upgrading means adding a licence rather than reinstalling.",
   },
 ];

@@ -7,7 +7,7 @@ import { comparison, plans, pricingFaq, type Cell } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "KernelEye is free and open source. Cloud and Enterprise plans are on the way.",
+  description: "KernelEye is open core: free and open source, with Enterprise, Cloud Marketplace and OEM plans for teams that need more.",
 };
 
 function CellValue({ value }: { value: Cell }) {
@@ -33,10 +33,10 @@ export default function Pricing() {
         <Backdrop variant="page" />
         <div className="container">
           <span className="kicker">Pricing</span>
-          <h1>Start free. Scale when you&apos;re ready.</h1>
+          <h1>Open core. Start free, scale when you&apos;re ready.</h1>
           <p>
-            The open-source edition has every feature available today. Cloud and Enterprise add hosted operations and
-            governance as they launch.
+            The open-source core is free forever. Enterprise and Cloud Marketplace add governance and support per
+            server, and OEM puts KernelEye inside cloud and telecom platforms.
           </p>
         </div>
       </section>
@@ -46,13 +46,17 @@ export default function Pricing() {
           <div className="plans">
             {plans.map((p) => (
               <div key={p.id} className={`plan${p.highlight ? " featured" : ""}`}>
+                {p.badge && <span className="plan-badge">{p.badge}</span>}
                 <div className="plan-top">
                   <h3>{p.name}</h3>
                   <span className={`status-pill ${p.availability === "Available now" ? "shipped" : p.availability === "Early access" ? "in-progress" : "planned"}`}>
                     {p.availability}
                   </span>
                 </div>
-                <div className="plan-price">{p.price}</div>
+                <div className="plan-price">
+                  {p.price}
+                  {p.priceUnit && <span className="plan-unit">{p.priceUnit}</span>}
+                </div>
                 <div className="plan-note">{p.priceNote}</div>
                 <p className="plan-desc">{p.description}</p>
                 {p.cta.external ? (
@@ -65,7 +69,7 @@ export default function Pricing() {
                   </Link>
                 )}
                 <ul className="plan-features">
-                  {p.includesFrom && <li className="plan-includes">Everything in {p.includesFrom}, plus:</li>}
+                  {p.includesFrom && <li className="plan-includes">All of {p.includesFrom}, plus</li>}
                   {p.features.map((f) => (
                     <li key={f}>
                       <Icon name="check" size={16} />
@@ -77,7 +81,7 @@ export default function Pricing() {
             ))}
           </div>
           <p className="muted small" style={{ textAlign: "center", marginTop: 24 }}>
-            Cloud and Enterprise are planned. Features and plan contents may change before launch.
+            Paid plans are not generally available yet. Prices, features and plan contents may change before launch.
           </p>
         </div>
       </section>
@@ -103,7 +107,7 @@ export default function Pricing() {
               {comparison.map((g) => (
                 <tbody key={g.group}>
                   <tr className="group-row">
-                    <th colSpan={4}>{g.group}</th>
+                    <th colSpan={plans.length + 1}>{g.group}</th>
                   </tr>
                   {g.rows.map((r) => (
                     <tr key={r.label}>

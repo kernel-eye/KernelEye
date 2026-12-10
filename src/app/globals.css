@@ -633,21 +633,15 @@ code {
   width: 100%;
   height: auto;
   overflow: visible;
-  /* Light theme: white iris, dark ticks, deeper yellow flashes. Dark theme overrides below. */
+  /* Light theme: white iris. Dark theme: near-black iris, as in the logo. */
   --ke-iris: #ffffff;
-  --ke-tick: #09090b;
-  --ke-flash: #d9a400;
 }
 :root[data-theme="dark"] .ke-eye {
-  --ke-iris: #0b0b0d;
-  --ke-tick: #ffffff;
-  --ke-flash: #ffcf24;
+  --ke-iris: #09090b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ke-eye {
-    --ke-iris: #0b0b0d;
-    --ke-tick: #ffffff;
-    --ke-flash: #ffcf24;
+    --ke-iris: #09090b;
   }
 }
 .ke-link {
@@ -669,68 +663,33 @@ code {
 }
 .ke-iris {
   fill: var(--ke-iris);
-  fill-opacity: 0.94;
 }
 .ke-lid {
   fill: none;
   stroke: var(--text);
   stroke-linejoin: round;
 }
-.ke-ring {
-  animation: ke-spin 126s linear infinite;
-}
-.ke-ring.ccw {
-  animation-duration: 105s;
-  animation-direction: reverse;
-}
-.ke-tick {
-  fill: var(--ke-tick);
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation-name: ke-wave;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.ke-sweep {
-  fill: var(--ke-flash);
-  animation: ke-spin 6.98s linear infinite;
-}
 .ke-pupil {
   fill: var(--brand);
-  stroke: var(--brand);
-  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ke-pulse 3.5s ease-in-out infinite;
 }
-.ke-pupil-core {
-  fill: #080808;
-}
-.ke-paused .ke-ring,
-.ke-paused .ke-tick,
-.ke-paused .ke-sweep {
+.ke-paused .ke-pupil {
   animation-play-state: paused;
 }
-@keyframes ke-spin {
-  to {
-    transform: rotate(360deg);
+@keyframes ke-pulse {
+  0%,
+  100% {
+    transform: scale(1);
   }
-}
-/* One period of the spec's wave: 0.5 + 0.5·sin(phase). Ticks flash yellow near the crest. */
-@keyframes ke-wave {
-  0% { transform: scaleX(0.66); fill: var(--ke-tick); opacity: 0.2; }
-  14% { fill: var(--ke-tick); opacity: 0.27; }
-  25% { transform: scaleX(1); fill: var(--ke-flash); opacity: 0.95; }
-  36% { fill: var(--ke-tick); opacity: 0.27; }
-  50% { transform: scaleX(0.66); opacity: 0.2; }
-  75% { transform: scaleX(0.32); opacity: 0.1; }
-  100% { transform: scaleX(0.66); fill: var(--ke-tick); opacity: 0.2; }
+  50% {
+    transform: scale(1.05);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ke-ring,
-  .ke-tick,
-  .ke-sweep {
+  .ke-pupil {
     animation: none;
-  }
-  .ke-tick {
-    opacity: 0.25;
   }
   .backdrop animateMotion,
   .dg animateMotion {
@@ -2047,54 +2006,110 @@ kbd {
 /* =========================================================
    Pricing
    ========================================================= */
+/* Pricing cards. Wider than the page container so four plans fit without cramped wrapping;
+   each card is a subgrid, so names, prices, buttons and feature lists line up across cards. */
 .plans {
+  --plans-w: min(1280px, calc(100vw - 48px));
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
-  align-items: stretch;
+  width: var(--plans-w);
+  margin-left: calc((100% - var(--plans-w)) / 2);
+  padding-top: 14px; /* room for the badge */
+}
+@media (max-width: 1100px) {
+  .plans {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 34px;
+  }
+}
+@media (max-width: 680px) {
+  .plans {
+    grid-template-columns: 1fr;
+    width: auto;
+    max-width: 480px;
+    margin: 0 auto;
+  }
 }
 .plan {
-  display: flex;
-  flex-direction: column;
-  padding: 32px;
+  position: relative;
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 30px 28px 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.plan:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--text) 18%, var(--border));
+  box-shadow: var(--shadow-lg);
 }
 .plan.featured {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-lg);
+  border-color: var(--brand-ink);
+  box-shadow: 0 0 0 4px var(--brand-soft), var(--shadow-lg);
+}
+.plan-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #09090b;
+  font: 600 0.72rem var(--font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 .plan-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
 }
 .plan-top h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+  white-space: nowrap;
 }
 .plan-price {
-  margin-top: 22px;
-  font-size: 2.3rem;
-  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 26px;
+  font-size: 2.6rem;
+  font-weight: 650;
   letter-spacing: -0.04em;
-  line-height: 1.1;
+  line-height: 1.05;
+}
+.plan-unit {
+  font-size: 0.85rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: var(--text-3);
 }
 .plan-note {
   color: var(--text-3);
-  font-size: 0.85rem;
-  margin-top: 4px;
+  font-size: 0.84rem;
+  margin-top: 6px;
 }
 .plan-desc {
   color: var(--text-2);
-  margin: 18px 0 22px;
+  margin: 18px 0 24px;
   font-size: 0.95rem;
+  line-height: 1.5;
 }
 .plan-cta {
   justify-content: center;
   width: 100%;
+  align-self: start;
 }
 .plan-features {
   list-style: none;
@@ -2105,18 +2120,23 @@ kbd {
 .plan-features li {
   display: flex;
   gap: 10px;
-  padding: 6px 0;
-  font-size: 0.92rem;
+  padding: 5px 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--text-2);
 }
 .plan-features li svg {
   flex: none;
   color: var(--teal);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 .plan-features .plan-includes {
-  font-weight: 550;
-  color: var(--text);
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 .compare-table-wrap {
   overflow-x: auto;
@@ -2157,7 +2177,7 @@ kbd {
   color: var(--text-3);
 }
 .compare-table .featured {
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
 }
 .cell-yes {
   color: var(--teal);
@@ -2269,11 +2289,6 @@ kbd {
   }
   .usecase.reverse > :first-child {
     order: 0;
-  }
-  .plans {
-    grid-template-columns: 1fr;
-    max-width: 560px;
-    margin: 0 auto;
   }
   .faq-layout,
   .tab-panel {
