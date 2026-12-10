@@ -11,6 +11,41 @@ export const site = {
   license: "MIT",
 };
 
+/** The peer-reviewed paper behind KernelEye (metadata from its Crossref record). */
+export const paper = {
+  title: "Architectural Optimization Of Kubernetes Using Intelligent Telemetry Via eBPF",
+  authors: [
+    "Irushi Gunawardana",
+    "Panchali Samarasinghe",
+    "Ishini Aponso",
+    "Kavishka Chandrasekara",
+    "Dharshana Kasthurirathna",
+    "Vishan Jayasinghearachchi",
+  ],
+  venue: "ICCAI 2026",
+  venueFull: "2026 12th International Conference on Computing and Artificial Intelligence",
+  proceedings: "Proceedings of the 2026 12th International Conference on Computing and Artificial Intelligence",
+  location: "Okinawa, Japan",
+  year: 2026,
+  pages: "122–128",
+  publisher: "ACM",
+  licence: "CC BY 4.0",
+  doi: "10.1145/3821244.3821394",
+  url: "https://dl.acm.org/doi/10.1145/3821244.3821394",
+};
+
+export const paperBibtex = `@inproceedings{gunawardana2026kerneleye,
+  title     = {Architectural Optimization Of Kubernetes Using Intelligent Telemetry Via eBPF},
+  author    = {Gunawardana, Irushi and Samarasinghe, Panchali and Aponso, Ishini and Chandrasekara, Kavishka and Kasthurirathna, Dharshana and Jayasinghearachchi, Vishan},
+  booktitle = {Proceedings of the 2026 12th International Conference on Computing and Artificial Intelligence},
+  series    = {ICCAI 2026},
+  pages     = {122--128},
+  year      = {2026},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3821244.3821394}
+}`;
+
 /**
  * Addresses shown in the installation guide. Placeholders for now, because the current
  * registry and repository addresses contain the project number. Set the real values here.

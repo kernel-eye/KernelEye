@@ -7,7 +7,7 @@ import { MetricsConsole } from "@/components/MetricsConsole";
 import { TechLogo, type TechName } from "@/components/TechLogos";
 import { Icon } from "@/components/Icon";
 import { features } from "@/lib/features";
-import { site } from "@/lib/site";
+import { paper, site } from "@/lib/site";
 import { useCases } from "@/lib/use-cases";
 
 const stats = [
@@ -66,6 +66,11 @@ export default function Home() {
           <Backdrop variant="hero" />
           <div className="hero-grid">
             <div>
+              <Link href="/about/#paper" className="hero-badge">
+                <span className="hero-badge-tag">Paper</span>
+                Published at {paper.venue} (ACM)
+                <Icon name="arrow" size={14} />
+              </Link>
               <h1>See your cluster from inside the kernel.</h1>
               <p className="hero-lead">
                 KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel, then uses it to route
