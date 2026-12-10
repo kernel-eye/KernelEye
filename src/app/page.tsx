@@ -66,11 +66,6 @@ export default function Home() {
           <Backdrop variant="hero" />
           <div className="hero-grid">
             <div>
-              <Link href="/about/#paper" className="hero-badge">
-                <span className="hero-badge-tag">Paper</span>
-                Published at {paper.venue} (ACM)
-                <Icon name="arrow" size={14} />
-              </Link>
               <h1>See your cluster from inside the kernel.</h1>
               <p className="hero-lead">
                 KernelEye measures DNS, TCP, scheduling and disk latency inside the Linux kernel, then uses it to route
@@ -103,6 +98,23 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      {/* ---------------- RESEARCH ---------------- */}
+      <div className="container">
+        <div className="research-strip">
+          <span className="research-strip-label">Research</span>
+          <p>
+            KernelEye is based on peer-reviewed research published in the{" "}
+            <em>{paper.venue} proceedings</em> ({paper.publisher}).
+          </p>
+          <div className="research-strip-links">
+            <a href={paper.url} target="_blank" rel="noreferrer">
+              Read the paper <Icon name="arrow" size={14} />
+            </a>
+            <Link href="/about/#paper">Cite</Link>
+          </div>
+        </div>
+      </div>
 
       {/* ---------------- FEATURES ---------------- */}
       <section className="section" id="features">

@@ -87,6 +87,7 @@ export const resourcesMenu: MenuLink[] = [
   { label: "Installation guide", href: "/get-started/", icon: "rocket", description: "Install KernelEye on your cluster with Helm." },
   { label: "Architecture", href: "/architecture/", icon: "layers", description: "How data flows from kernel to cluster." },
   { label: "Documentation", href: "/docs/", icon: "book", description: "Guides, references and runbooks." },
+  { label: "Research paper", href: "/about/#paper", icon: "sparkles", description: "Our peer-reviewed paper, ICCAI 2026 (ACM)." },
   { label: "About", href: "/about/", icon: "users", description: "The idea and the team behind it." },
 ];
 
