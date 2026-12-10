@@ -3,14 +3,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The Kernel Eye, drawn in SVG (see docs/DESIGN_PROMPT.md in the product repo for the spec).
- * Pods orbit the eye, packets travel from each pod into the pupil, three rings of ticks turn
- * inside the iris, a radar sweep circles the pupil, the pupil follows the pointer and the eye
+ * The Kernel Eye: the KernelEye logo (src/assets/kerneleye-mark.svg), animated.
+ * The eye is the logo's almond lid and yellow hexagon pupil, scaled up. Pods orbit the eye,
+ * packets travel from each pod into the pupil, the pupil follows the pointer and the eye
  * blinks every 7 s.
  *
- * Moving parts that depend on the pointer or the blink (pods, packets, pupil, lid) are updated
- * from one requestAnimationFrame loop by setting attributes directly, so React never re-renders
- * per frame. Ring rotation, the tick wave and the sweep are CSS animations (.ke-* in globals.css).
+ * Moving parts (pods, packets, pupil, lid) are updated from one requestAnimationFrame loop by
+ * setting attributes directly, so React never re-renders per frame. The pupil's pulse is a CSS
+ * animation (.ke-* in globals.css).
  */
 
 const S = 200; // scale unit, as in the spec
@@ -21,14 +21,10 @@ const CY = H / 2;
 const PODS = 24;
 const STILL_T = 4; // frame shown for reduced motion and before hydration
 
-const RINGS = [
-  { r: 0.3, n: 54 },
-  { r: 0.42, n: 80 },
-  { r: 0.55, n: 106 },
-];
-const TICK_MAX = 0.095 * S;
-const SWEEP_SLICES = 14;
-const SWEEP_SPAN = 0.18 * 360; // the last 18% of the conic gradient carries colour
+// The logo is drawn on a 32-unit grid centred at (16, 16); L maps one logo unit onto this SVG.
+const L = 0.052 * S;
+const LID_STROKE = 2.4 * L;
+const PUPIL_R = 6.5 * L;
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -40,12 +36,16 @@ function hexPath(x: number, y: number, r: number) {
   return `M${pts.join("L")}Z`;
 }
 
+/** The logo's lid outline, squashed vertically by `open` (1 = open, 0 = shut) for the blink. */
 function lidPath(open: number) {
-  const k = 0.92 * S * open;
+  const x = (u: number) => r2(CX + u * L);
+  const y = (v: number) => r2(CY + v * L * open);
   return (
-    `M${r2(CX - 1.16 * S)} ${CY}` +
-    `C${r2(CX - 0.6 * S)} ${r2(CY - k)} ${r2(CX + 0.6 * S)} ${r2(CY - k)} ${r2(CX + 1.16 * S)} ${CY}` +
-    `C${r2(CX + 0.6 * S)} ${r2(CY + k)} ${r2(CX - 0.6 * S)} ${r2(CY + k)} ${r2(CX - 1.16 * S)} ${CY}Z`
+    `M${x(-14)} ${CY}` +
+    `C${x(-10)} ${y(-7.5)} ${x(-5)} ${y(-11)} ${CX} ${y(-11)}` +
+    `C${x(5)} ${y(-11)} ${x(10)} ${y(-7.5)} ${x(14)} ${CY}` +
+    `C${x(10)} ${y(7.5)} ${x(5)} ${y(11)} ${CX} ${y(11)}` +
+    `C${x(-5)} ${y(11)} ${x(-10)} ${y(7.5)} ${x(-14)} ${CY}Z`
   );
 }
 
@@ -59,14 +59,6 @@ function podAt(i: number, t: number) {
 function packetAt(i: number, t: number, pod: { x: number; y: number }, px: number, py: number) {
   const k = (t * 0.22 + i * 0.381) % 1;
   return { x: pod.x + (px - pod.x) * k, y: pod.y + (py - pod.y) * k, o: 0.15 + 0.85 * Math.sin(k * Math.PI) };
-}
-
-/** Negative CSS delay that puts tick i of ring ri at the phase the spec's wave formula gives at t = 0. */
-function tickDelay(i: number, ri: number) {
-  const omega = 1.4 - ri * 0.3;
-  const period = (Math.PI * 2) / omega;
-  const phase = (i * 0.55 + ri * 2) / omega;
-  return -(phase % period);
 }
 
 export function KernelEye({ className }: { className?: string }) {
@@ -204,52 +196,16 @@ export function KernelEye({ className }: { className?: string }) {
         })}
       </g>
 
-      {/* b) iris, clipped to the lid */}
+      {/* b) iris and pupil (the logo), clipped to the lid */}
       <path ref={irisRef} className="ke-iris" d={lid0} />
       <g clipPath="url(#ke-lid-clip)">
         <g ref={pupilRef} transform={`translate(${CX} ${CY})`}>
-          {RINGS.map((ring, ri) => (
-            <g key={ri} className={`ke-ring ${ri % 2 ? "ccw" : "cw"}`}>
-              {Array.from({ length: ring.n }, (_, i) => (
-                <g key={i} transform={`rotate(${r2((i / ring.n) * 360)})`}>
-                  <rect
-                    className="ke-tick"
-                    style={{
-                      animationDuration: `${r2((Math.PI * 2) / (1.4 - ri * 0.3))}s`,
-                      animationDelay: `${r2(tickDelay(i, ri))}s`,
-                    }}
-                    x={r2(ring.r * S)}
-                    y="-0.75"
-                    width={r2(TICK_MAX)}
-                    height="1.5"
-                  />
-                </g>
-              ))}
-            </g>
-          ))}
-
-          <g className="ke-sweep">
-            {Array.from({ length: SWEEP_SLICES }, (_, k) => {
-              const a0 = ((k / SWEEP_SLICES) * SWEEP_SPAN * Math.PI) / 180;
-              const a1 = (((k + 1.15) / SWEEP_SLICES) * SWEEP_SPAN * Math.PI) / 180;
-              const R = 0.66 * S;
-              return (
-                <path
-                  key={k}
-                  d={`M0 0L${r2(R * Math.cos(a0))} ${r2(R * Math.sin(a0))}A${R} ${R} 0 0 1 ${r2(R * Math.cos(a1))} ${r2(R * Math.sin(a1))}Z`}
-                  opacity={r2((0.2 * (k + 1)) / SWEEP_SLICES)}
-                />
-              );
-            })}
-          </g>
-
-          <path className="ke-pupil" d={hexPath(0, 0, 0.22 * S)} strokeWidth={0.03 * S} />
-          <circle className="ke-pupil-core" r={0.095 * S} />
+          <path className="ke-pupil" d={hexPath(0, 0, PUPIL_R)} />
         </g>
       </g>
 
       {/* c) lid outline on top */}
-      <path ref={lidRef} className="ke-lid" d={lid0} strokeWidth={Math.max(2, 0.011 * S)} />
+      <path ref={lidRef} className="ke-lid" d={lid0} strokeWidth={LID_STROKE} />
     </svg>
   );
 }
